@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bestelling - RZHN Websites</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header">
+  <a class="logo" href="index.html">RZHN<span>Websites</span></a>
+  <nav class="nav" id="nav">
+    <a href="index.html">Home</a>
+    <a href="about.html">Over Ons</a>
+    <a href="services.html">Diensten</a>
+    <a href="order.html">Bestellen</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+<section class="page">
+  <h1>Bestelling</h1>
+  <p>Je hebt gekozen voor: <strong id="pkg">...</strong></p>
+  <form class="contact-form" action="#" method="POST" onsubmit="alert('Bedankt! We nemen contact op.'); return false;">
+    <input type="text" name="name" placeholder="Naam" required>
+    <input type="email" name="email" placeholder="Email" required>
+    <input type="tel" name="phone" placeholder="Telefoon">
+    <textarea name="details" rows="5" placeholder="Beschrijf jouw wensen" required></textarea>
+    <button class="btn primary" type="submit">Verstuur bestelling</button>
+  </form>
+</section>
+<footer>
+  <p>&copy; 2025 RZHN Websites. Alle rechten voorbehouden.</p>
+</footer>
+<script>
+const params = new URLSearchParams(window.location.search);
+const pkg = params.get('package') || 'Onbekend';
+document.getElementById('pkg').textContent = pkg;
+</script>
+</body>
+</html>
